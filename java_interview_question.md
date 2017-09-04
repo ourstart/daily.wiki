@@ -11,6 +11,7 @@
 1. 类加载过程是如何的？(什么是双亲委托模型？)
 
    类加载过程：加载(loading)、验证(verification)、准备(preparation)、解析(resolution)、初始化(initialization)、使用(using)、卸载(unloading)
+   相关链接[链接1](http://blog.csdn.net/eff666/article/details/52203406)，[链接2](http://blog.csdn.net/u014338577/article/details/49968253)，[链接3](http://www.cnblogs.com/xiaoxian1369/p/5498817.html)，[链接4](http://www.cnblogs.com/javaee6/p/3714716.html)
 
 
 
