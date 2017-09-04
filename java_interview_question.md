@@ -1,4 +1,4 @@
-* Singleton如何写，需要注意什么？
+1. Singleton如何写，需要注意什么？
 
 1. int和Integer比较（Integer.ValueOf()存在缓存情况）
 
