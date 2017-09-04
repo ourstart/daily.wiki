@@ -8,7 +8,7 @@
 
 * Thread start()方法，run()方法的区别和差异
 
-* 类加载过程是如何的？
+* 类加载过程是如何的？(什么是双亲委托模型？)
 
    类加载过程：加载(loading)、验证(verification)、准备(preparation)、解析(resolution)、初始化(initialization)、使用(using)、卸载(unloading)
 
