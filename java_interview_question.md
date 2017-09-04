@@ -2,7 +2,7 @@
 
 1. int和Integer比较（Integer.ValueOf()存在缓存情况）
 
-1. 同步锁
+1. 同步锁（synchronized）
 
 1. java volatile关键字含义
 
@@ -13,5 +13,6 @@
    类加载过程：加载(loading)、验证(verification)、准备(preparation)、解析(resolution)、初始化(initialization)、使用(using)、卸载(unloading)
    相关链接[链接1](http://blog.csdn.net/eff666/article/details/52203406)，[链接2](http://blog.csdn.net/u014338577/article/details/49968253)，[链接3](http://www.cnblogs.com/xiaoxian1369/p/5498817.html)，[链接4](http://www.cnblogs.com/javaee6/p/3714716.html)
 
+1. java transient关键字含义
 
 
