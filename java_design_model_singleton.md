@@ -40,10 +40,71 @@
       存在多线程问题，以下为解决方法：
 
            同步锁<synchronized在getInstance函数上>
+```
+public class Singleton {
+    private boolean empty;
+    private boolean boiled;
+    private static Singleton uniqueInstance = null;
 
+    private Singleton(){
+        empty = true;
+        boiled = false;
+    }
+
+    public static synchronized Singleton getInstance(){
+        if (uniqueInstance == null) {
+            uniqueInstance = new Singleton();
+        }
+        return uniqueInstance;
+    }
+```
            “急切”创建实例（在定义属性后面直接new单例对象）
+```
+public class Singleton {
+    private boolean empty;
+    private boolean boiled;
+    private static Singleton uniqueInstance = new Singleton();
 
+    private Singleton(){
+        empty = true;
+        boiled = false;
+    }
+
+    public static Singleton getInstance(){
+        if (uniqueInstance == null) {
+            uniqueInstance = new Singleton();
+        }
+        return uniqueInstance;
+    }
+```
            双重检查加锁法（属性加volatile）
+
+```
+public class Singleton {
+    private boolean empty;
+    private boolean boiled;
+    public volatile static Singleton uniqueInstance = null;
+
+    private Singleton(){
+        empty = true;
+        boiled = false;
+    }
+
+    public static Singleton getInstance(){
+//        if (uniqueInstance == null) {
+//            uniqueInstance = new Singleton();
+//        }
+//        return uniqueInstance;
+        if (uniqueInstance == null) {
+            synchronized (Singleton.class){
+                if (uniqueInstance == null) {
+                    uniqueInstance = new Singleton();
+                }
+            }
+        }
+        return uniqueInstance;
+    }
+```
 
    
       
