@@ -1,3 +1,5 @@
+[单例模式](java_design_model_singleton)
+
 # 单例模式
 
    单例模式的原理
