@@ -14,10 +14,10 @@
 
    单例模式类图：
    
-      Singleton
+      ```Singleton
          static uniqueInstance
          private Singleton()
-         static getInstance()
+         static getInstance()```
 
    实例：巧克力工厂（填入巧克力、加入、完成等等）
 
