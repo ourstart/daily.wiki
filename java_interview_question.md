@@ -16,7 +16,7 @@
 1. java transient关键字含义
 
 1. java 集合的选择和实现?(Collection, Map)
-   相关链接[链接1](http://blog.csdn.net/HHcoco/article/details/53117525)，[链接2](http://www.cnblogs.com/lxl57610/p/5822415.html)，[链接3](http://blog.csdn.net/u014136713/article/details/52089156)
+   相关链接[链接1](http://blog.csdn.net/HHcoco/article/details/53117525)，[链接2](http://www.cnblogs.com/lxl57610/p/5822415.html)，[链接3](http://blog.csdn.net/u014136713/article/details/52089156)，[链接4](http://blog.csdn.net/lanxiangru/article/details/53495854)
 
 
 
