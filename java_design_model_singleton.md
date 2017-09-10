@@ -15,10 +15,22 @@
    单例模式类图：
    
 ```
-        Singleton
-         static uniqueInstance
-         private Singleton()
-         static getInstance()
+  public class Singleton {
+    private boolean empty;
+    private boolean boiled;
+    private static Singleton uniqueInstance = null;
+
+    private Singleton(){
+        empty = true;
+        boiled = false;
+    }
+
+    public static Singleton getInstance(){
+        if (uniqueInstance == null) {
+            uniqueInstance = new Singleton();
+        }
+        return uniqueInstance;
+    }
 ```
 
    实例：巧克力工厂（填入巧克力、加入、完成等等）
