@@ -40,7 +40,7 @@ public class CommonProxy implements MethodInterceptor{
 ## 调用方法 
 
 ```java
-CommonProxy commonProxy = new CommonProxy();
+        CommonProxy commonProxy = new CommonProxy();
         AuthorizationService authorizationService = (AuthorizationService)commonProxy.createProxy(new AutorizationServiceImpl());
         authorizationService.authorize();
 ```
