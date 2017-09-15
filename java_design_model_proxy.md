@@ -58,9 +58,9 @@ public class CommonCallbackFilter implements CallbackFilter {
     public int accept(Method method) {
         String name = method.getName();
         if ("nauthorize".equals(name)) {
-            return NAUTHORIZE;
+            return NAUTHORIZE;//nauthorize方法使用0 CallBack
         }
-        return AUTHORIZE;
+        return AUTHORIZE;//authorize方法使用1 CallBack
     }
 }
 ```
@@ -104,4 +104,42 @@ public class CommonProxy implements MethodInterceptor{
         authorizationService.nauthorize();
 ```
 
+## Mixin方式能够针对多个类进行代理
+
+```java
+/*Mixin*/
+interface MyInterfaceA {
+
+    public void methodA();
+}
+
+interface MyInterfaceB {
+
+    public void methodB();
+}
+
+class MyInterfaceAImpl implements MyInterfaceA {
+
+    @Override
+    public void methodA() {
+        System.out.println("MyInterfaceAImpl.methodA().....");
+    }
+}
+
+class MyInterfaceBImpl implements MyInterfaceB {
+
+    @Override
+    public void methodB() {
+        System.out.println("MyInterfaceBImpl.methodB()XXXX");
+    }
+}
+```
+
+```java
+        Class[] interfaces = new Class[]{MyInterfaceA.class, MyInterfaceB.class};
+        Object[] delegates = new Object[]{new MyInterfaceAImpl(), new MyInterfaceBImpl()};
+        Object obj = Mixin.create(interfaces, delegates);
+        ((MyInterfaceA)obj).methodA();
+        ((MyInterfaceB)obj).methodB();
+```
 
