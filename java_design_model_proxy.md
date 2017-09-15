@@ -49,7 +49,7 @@ public class CommonProxy implements MethodInterceptor{
 ## CallbackFilter针对特定方法不需要做代理的动作(比如日志记录，权限验证)
 
 ```java
-    public class CommonCallbackFilter implements CallbackFilter {
+public class CommonCallbackFilter implements CallbackFilter {
     private static final int AUTHORIZE = 0;
     //callback index for load method
     private static final int NAUTHORIZE = 1;
@@ -66,7 +66,7 @@ public class CommonProxy implements MethodInterceptor{
 ```
 
 ```java
-    public class CommonProxy implements MethodInterceptor{
+public class CommonProxy implements MethodInterceptor{
 
     //proxy original object
     private Object obj;
