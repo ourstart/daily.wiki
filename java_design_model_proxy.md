@@ -97,6 +97,7 @@ public class CommonProxy implements MethodInterceptor{
 ```
 
 ```java
+        //调用方式
         CommonProxy commonProxy = new CommonProxy();
         AuthorizationService authorizationService = (AuthorizationService)commonProxy.createProxy(new AutorizationServiceImpl());
         authorizationService.authorize();
@@ -136,6 +137,7 @@ class MyInterfaceBImpl implements MyInterfaceB {
 ```
 
 ```java
+        //调用方式
         Class[] interfaces = new Class[]{MyInterfaceA.class, MyInterfaceB.class};
         Object[] delegates = new Object[]{new MyInterfaceAImpl(), new MyInterfaceBImpl()};
         Object obj = Mixin.create(interfaces, delegates);
