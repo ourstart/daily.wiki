@@ -8,3 +8,32 @@
         AuthorizationService authorizationService = (AuthorizationService)enhancer.create();//创建代理类
         authorizationService.authorize();//调用类方法
 ```
+
+## 通用代理类
+```java
+public class CommonProxy implements MethodInterceptor{
+
+    //proxy original object
+    private Object obj;
+
+    public Object createProxy(Object target) {
+        this.obj = target;
+        Enhancer enhancer = new Enhancer();
+        enhancer.setSuperclass(this.obj.getClass());
+        enhancer.setCallback(this);
+        enhancer.setClassLoader(target.getClass().getClassLoader());
+        return enhancer.create();
+    }
+
+    @Override
+    public Object intercept(Object o, Method method, Object[] objects, MethodProxy methodProxy) throws Throwable {
+        Object result = null;
+        System.out.println("doBefore");
+        result = methodProxy.invokeSuper(o, objects);
+        System.out.println("doAfter");
+        return result;
+    }
+
+}
+```
+
