@@ -252,3 +252,58 @@ public class LazyLoaderDemo {
 //begin lazy loading!!
 //test
 ```
+
+
+# java 动态代理实现
+
+```java
+public class JavaDynamicDemo {
+    public static void main(String[] args) {
+        HelloWorld helloWorld = new HelloWorldImpl();
+        InvocationHandler handler = new HelloWorldHandler(helloWorld);
+
+        HelloWorld proxy = (HelloWorld) Proxy.newProxyInstance(
+                helloWorld.getClass().getClassLoader(),
+                helloWorld.getClass().getInterfaces(),
+                handler);
+
+        proxy.sayHelloWorld();
+    }
+}
+
+interface HelloWorld {
+    public void sayHelloWorld();
+}
+
+class HelloWorldImpl implements HelloWorld {
+
+    public void sayHelloWorld() {
+        System.out.println("HelloWorld!");
+    }
+}
+
+class HelloWorldHandler implements InvocationHandler {
+    private Object obj;
+
+    public HelloWorldHandler(Object obj) {
+        super();
+        this.obj = obj;
+    }
+
+    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+        Object result = null;
+        doBefore();
+        result = method.invoke(obj, args);
+        doAfter();
+        return result;
+    }
+
+    private void doBefore() {
+        System.out.println("before method invoke");
+    }
+
+    private void doAfter() {
+        System.out.println("after method invoke");
+    }
+}
+```
