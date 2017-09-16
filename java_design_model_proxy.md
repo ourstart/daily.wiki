@@ -145,3 +145,110 @@ class MyInterfaceBImpl implements MyInterfaceB {
         ((MyInterfaceB)obj).methodB();
 ```
 
+## 动态bean(CGLIB)
+
+```java
+public class CglibBean {
+    public Object object = null;
+    public BeanMap beanMap = null;
+    public CglibBean() {
+        super();
+    }
+
+    public CglibBean(Map<String, Class> propertyMap) {
+        this.object = generateBean(propertyMap);
+        this.beanMap = BeanMap.create(this.object);
+    }
+
+    public void setValue(String property, Object value) {
+        beanMap.put(property, value);
+    }
+
+    public Object getValue(String property) {
+        return beanMap.get(property);
+    }
+
+    public Object getObject() {
+        return this.object;
+    }
+
+    private Object generateBean(Map<String, Class> propertyMap) {
+        BeanGenerator generator = new BeanGenerator();
+        Set keySet = propertyMap.keySet();
+        for (Iterator i = keySet.iterator(); i.hasNext();) {
+            String key = (String) i.next();
+            generator.addProperty(key, (Class) propertyMap.get(key));
+        }
+        return generator.create();
+    }
+
+    public static void main(String[] args) throws ClassNotFoundException  {
+        HashMap<String, Class> propertyMap = new HashMap<String, Class>();
+        propertyMap.put("id", Class.forName("java.lang.Integer"));
+        propertyMap.put("name", Class.forName("java.lang.String"));
+        propertyMap.put("address", Class.forName("java.lang.String"));
+        CglibBean bean = new CglibBean(propertyMap);
+        bean.setValue("id", 123);
+        bean.setValue("name", "454");
+        bean.setValue("address", "789");
+        System.out.println(" >> id = " + bean.getValue("id"));
+        System.out.println(" >> name = " + bean.getValue("name"));
+        System.out.println(" >> address = " + bean.getValue("address"));
+        Object object = bean.getObject();
+        Class clazz = object.getClass();
+        Method[] methods = clazz.getDeclaredMethods();
+        for (Method curMethod : methods) {
+            System.out.println(curMethod.getName());
+        }
+    }
+
+}
+```
+
+## CGLIB实现延迟加载
+
+```java
+class TestBean {
+    private String userName;
+
+    /**
+     * @return the userName
+     */
+    public String getUserName() {
+        return userName;
+    }
+
+    /**
+     * @param userName the userName to set
+     */
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+}
+
+class LazyProxy implements LazyLoader {
+
+    //拦截Bean的加载，本方法会延迟处理
+    @Override
+    public Object loadObject() throws Exception {
+        System.out.println("begin lazy loading!!");
+        TestBean bean = new TestBean(); //创建实体Bean
+        bean.setUserName("test");  //给一个属性赋值
+        return bean;  //返回Bean
+    }
+}
+
+
+public class LazyLoaderDemo {
+    public static void main(String[] args) {
+        //创建Bean类型的延迟加载代理实例
+        TestBean bean = (TestBean) Enhancer.create(TestBean.class, new LazyProxy());
+        System.out.println("------");
+        System.out.println(bean.getUserName());
+    }
+
+//output
+//------
+//begin lazy loading!!
+//test
+```
