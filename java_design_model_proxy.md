@@ -306,4 +306,9 @@ class HelloWorldHandler implements InvocationHandler {
         System.out.println("after method invoke");
     }
 }
+
+//output
+//before method invoke
+//HelloWorld!
+//after method invoke
 ```
